@@ -1,0 +1,626 @@
+@import "tailwindcss";
+
+/* GOV.UK Design System v5.14+ colour palette */
+:root {
+  --govuk-black: #0b0c0c;
+  --govuk-white: #ffffff;
+  --govuk-blue: #1d70b8;
+  --govuk-dark-blue: #003078;
+  --govuk-green: #00703c;
+  --govuk-red: #d4351c;
+  --govuk-yellow: #ffdd00;
+  --govuk-turquoise: #28a197;
+  --govuk-light-blue: #5694ca;
+  --govuk-purple: #4c2c92;
+  --govuk-pink: #d53880;
+  --govuk-orange: #f47738;
+  --govuk-grey-1: #505a5f;
+  --govuk-grey-2: #b1b4b6;
+  --govuk-grey-3: #f3f2f1;
+  --govuk-grey-4: #dee0e2;
+  --govuk-focus: #ffdd00;
+  --govuk-link: #1d70b8;
+  --govuk-link-hover: #003078;
+  --govuk-link-visited: #4c2c92;
+  --govuk-border: #b1b4b6;
+  --govuk-input-border: #0b0c0c;
+  --govuk-error: #d4351c;
+}
+
+@theme inline {
+  --color-govuk-black: var(--govuk-black);
+  --color-govuk-white: var(--govuk-white);
+  --color-govuk-blue: var(--govuk-blue);
+  --color-govuk-dark-blue: var(--govuk-dark-blue);
+  --color-govuk-green: var(--govuk-green);
+  --color-govuk-red: var(--govuk-red);
+  --color-govuk-yellow: var(--govuk-yellow);
+  --color-govuk-turquoise: var(--govuk-turquoise);
+  --color-govuk-light-blue: var(--govuk-light-blue);
+  --color-govuk-purple: var(--govuk-purple);
+  --color-govuk-pink: var(--govuk-pink);
+  --color-govuk-orange: var(--govuk-orange);
+  --color-govuk-grey-1: var(--govuk-grey-1);
+  --color-govuk-grey-2: var(--govuk-grey-2);
+  --color-govuk-grey-3: var(--govuk-grey-3);
+  --color-govuk-grey-4: var(--govuk-grey-4);
+}
+
+/* GOV.UK base styles */
+body {
+  background: var(--govuk-grey-3);
+  color: var(--govuk-black);
+  font-family: arial, helvetica, sans-serif;
+  font-size: 19px;
+  line-height: 25px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* GOV.UK responsive type scale (mobile-first, desktop at 640px+) */
+h1 {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 35px;
+  margin-bottom: 20px;
+}
+@media (min-width: 640px) {
+  h1 {
+    font-size: 48px;
+    line-height: 50px;
+    margin-bottom: 30px;
+  }
+}
+
+h2 {
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 30px;
+  margin-bottom: 15px;
+}
+@media (min-width: 640px) {
+  h2 {
+    font-size: 36px;
+    line-height: 40px;
+    margin-bottom: 20px;
+  }
+}
+
+h3 {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 25px;
+  margin-bottom: 15px;
+}
+@media (min-width: 640px) {
+  h3 {
+    font-size: 24px;
+    line-height: 30px;
+  }
+}
+
+/* GOV.UK focus state for accessibility */
+*:focus {
+  outline: 3px solid var(--govuk-focus);
+  outline-offset: 0;
+  box-shadow: inset 0 0 0 2px var(--govuk-black);
+}
+
+/* GOV.UK link styles */
+a {
+  color: var(--govuk-link);
+  text-decoration: underline;
+}
+
+a:hover {
+  color: var(--govuk-link-hover);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 1px;
+}
+
+a:visited {
+  color: var(--govuk-link-visited);
+}
+
+a:focus {
+  color: var(--govuk-black);
+  background-color: var(--govuk-focus);
+  text-decoration: none;
+}
+
+/* ============================================
+   GOV.UK Button
+   ============================================ */
+.govuk-button {
+  position: relative;
+  display: inline-block;
+  padding: 8px 10px 7px;
+  border: 2px solid transparent;
+  border-radius: 0;
+  font-family: arial, helvetica, sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+  min-height: 44px;
+  min-width: 44px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  background-color: var(--govuk-green);
+  color: var(--govuk-white);
+  box-shadow: 0 2px 0 #002d18;
+}
+
+.govuk-button:hover {
+  background-color: #005a30;
+}
+
+.govuk-button:active {
+  top: 2px;
+  box-shadow: none;
+}
+
+.govuk-button:focus {
+  border-color: var(--govuk-focus);
+  outline: 3px solid transparent;
+  box-shadow: inset 0 0 0 1px var(--govuk-focus);
+}
+
+.govuk-button:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.govuk-button--secondary {
+  background-color: var(--govuk-grey-3);
+  color: var(--govuk-black);
+  box-shadow: 0 2px 0 var(--govuk-grey-1);
+}
+
+.govuk-button--secondary:hover {
+  background-color: var(--govuk-grey-4);
+}
+
+.govuk-button--warning {
+  background-color: var(--govuk-red);
+  color: var(--govuk-white);
+  box-shadow: 0 2px 0 #55150b;
+}
+
+.govuk-button--warning:hover {
+  background-color: #aa2a16;
+}
+
+/* ============================================
+   GOV.UK Form Group, Fieldset, Hint
+   ============================================ */
+.govuk-form-group {
+  margin-bottom: 20px;
+}
+
+.govuk-form-group--error {
+  padding-left: 15px;
+  border-left: 5px solid var(--govuk-error);
+}
+
+.govuk-fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.govuk-fieldset__legend {
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.govuk-fieldset__legend--l {
+  font-size: 27px;
+  line-height: 30px;
+  margin-bottom: 15px;
+}
+@media (min-width: 640px) {
+  .govuk-fieldset__legend--l {
+    font-size: 36px;
+    line-height: 40px;
+  }
+}
+
+.govuk-fieldset__legend--m {
+  font-size: 21px;
+  line-height: 25px;
+}
+@media (min-width: 640px) {
+  .govuk-fieldset__legend--m {
+    font-size: 24px;
+    line-height: 30px;
+  }
+}
+
+.govuk-hint {
+  font-size: 19px;
+  color: var(--govuk-grey-1);
+  margin-bottom: 15px;
+}
+
+/* ============================================
+   GOV.UK Radios
+   ============================================ */
+.govuk-radios__item {
+  position: relative;
+  min-height: 40px;
+  margin-bottom: 10px;
+  padding-left: 36px;
+}
+
+.govuk-radios__input {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 40px;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+  margin: 0;
+}
+
+.govuk-radios__label {
+  display: inline-block;
+  padding: 7px 15px 7px 12px;
+  font-size: 19px;
+  line-height: 25px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Radio circle (outer ring) */
+.govuk-radios__label::before {
+  content: "";
+  box-sizing: border-box;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--govuk-black);
+  border-radius: 50%;
+  background: var(--govuk-white);
+}
+
+/* Radio dot (filled center) */
+.govuk-radios__label::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--govuk-black);
+  opacity: 0;
+}
+
+.govuk-radios__input:checked + .govuk-radios__label::after {
+  opacity: 1;
+}
+
+.govuk-radios__input:focus + .govuk-radios__label::before {
+  outline: 3px solid var(--govuk-focus);
+  outline-offset: 0;
+  box-shadow: inset 0 0 0 2px var(--govuk-black);
+}
+
+.govuk-radios__hint {
+  display: block;
+  padding-left: 12px;
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--govuk-grey-1);
+  margin-top: -2px;
+}
+
+/* Inline radios (side by side) */
+.govuk-radios--inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+.govuk-radios--inline .govuk-radios__item {
+  margin-right: 20px;
+}
+
+/* ============================================
+   GOV.UK Checkboxes
+   ============================================ */
+.govuk-checkboxes__item {
+  position: relative;
+  min-height: 40px;
+  margin-bottom: 10px;
+  padding-left: 36px;
+}
+
+.govuk-checkboxes__input {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 40px;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+  margin: 0;
+}
+
+.govuk-checkboxes__label {
+  display: inline-block;
+  padding: 7px 15px 7px 12px;
+  font-size: 19px;
+  line-height: 25px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Checkbox square */
+.govuk-checkboxes__label::before {
+  content: "";
+  box-sizing: border-box;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--govuk-black);
+  border-radius: 0;
+  background: var(--govuk-white);
+}
+
+/* Checkbox tick */
+.govuk-checkboxes__label::after {
+  content: "";
+  box-sizing: border-box;
+  position: absolute;
+  top: 11px;
+  left: 9px;
+  width: 23px;
+  height: 12px;
+  border-left: 5px solid var(--govuk-black);
+  border-bottom: 5px solid var(--govuk-black);
+  transform: rotate(-45deg);
+  opacity: 0;
+}
+
+.govuk-checkboxes__input:checked + .govuk-checkboxes__label::after {
+  opacity: 1;
+}
+
+.govuk-checkboxes__input:focus + .govuk-checkboxes__label::before {
+  outline: 3px solid var(--govuk-focus);
+  outline-offset: 0;
+  box-shadow: inset 0 0 0 2px var(--govuk-black);
+}
+
+.govuk-checkboxes__hint {
+  display: block;
+  padding-left: 12px;
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--govuk-grey-1);
+  margin-top: -2px;
+}
+
+/* ============================================
+   GOV.UK Inset Text
+   ============================================ */
+.govuk-inset-text {
+  font-size: 19px;
+  padding: 15px;
+  margin: 15px 0 20px;
+  border-left: 10px solid var(--govuk-border);
+  clear: both;
+}
+
+/* ============================================
+   GOV.UK Panel (success / summary)
+   ============================================ */
+.govuk-panel {
+  padding: 35px;
+  border: 0;
+  text-align: center;
+  background: var(--govuk-green);
+  color: var(--govuk-white);
+}
+
+/* ============================================
+   GOV.UK Warning Text
+   ============================================ */
+.govuk-warning-text {
+  position: relative;
+  padding: 10px 0 10px 65px;
+  margin-bottom: 20px;
+}
+
+.govuk-warning-text__icon {
+  display: inline-block;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 35px;
+  height: 35px;
+  border: 3px solid var(--govuk-black);
+  border-radius: 50%;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 29px;
+  text-align: center;
+}
+
+/* ============================================
+   GOV.UK Date Input
+   ============================================ */
+input[type="date"] {
+  font-family: arial, helvetica, sans-serif;
+  font-size: 19px;
+  border: 2px solid var(--govuk-input-border);
+  border-radius: 0;
+  min-height: 44px;
+  padding: 5px 8px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input[type="date"]:focus {
+  outline: 3px solid var(--govuk-focus);
+  outline-offset: 0;
+  box-shadow: inset 0 0 0 2px var(--govuk-black);
+}
+
+/* ============================================
+   GOV.UK Tag (all colour variants)
+   ============================================ */
+.govuk-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--govuk-white);
+  background-color: var(--govuk-blue);
+}
+
+.govuk-tag--grey {
+  background-color: var(--govuk-grey-1);
+}
+
+.govuk-tag--green {
+  background-color: var(--govuk-green);
+}
+
+.govuk-tag--turquoise {
+  background-color: var(--govuk-turquoise);
+}
+
+.govuk-tag--blue {
+  background-color: var(--govuk-blue);
+}
+
+.govuk-tag--light-blue {
+  background-color: var(--govuk-light-blue);
+  color: var(--govuk-black);
+}
+
+.govuk-tag--purple {
+  background-color: var(--govuk-purple);
+}
+
+.govuk-tag--pink {
+  background-color: var(--govuk-pink);
+}
+
+.govuk-tag--red {
+  background-color: var(--govuk-red);
+}
+
+.govuk-tag--orange {
+  background-color: var(--govuk-orange);
+  color: var(--govuk-black);
+}
+
+.govuk-tag--yellow {
+  background-color: var(--govuk-yellow);
+  color: var(--govuk-black);
+}
+
+/* ============================================
+   Split-screen builder layout
+   ============================================ */
+.builder-layout {
+  padding-right: 350px; /* space for fixed sidebar: 320px + 30px gap */
+}
+
+.builder-wizard {
+  min-width: 0;
+}
+
+.builder-sidebar {
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 320px;
+  height: 100vh;
+  overflow-y: auto;
+  background: var(--govuk-white);
+  border-left: 4px solid var(--govuk-blue);
+  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.08);
+  z-index: 10;
+}
+
+/* Stack on mobile / narrow viewports */
+@media (max-width: 960px) {
+  .builder-layout {
+    padding-right: 0;
+  }
+  .builder-sidebar {
+    position: static;
+    width: auto;
+    height: auto;
+    border-left: none;
+    border-top: 4px solid var(--govuk-blue);
+    box-shadow: none;
+  }
+}
+
+/* ============================================
+   Sentence Timeline
+   ============================================ */
+.timeline-bar {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--govuk-white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 24px;
+}
+
+.timeline-bar--concurrent {
+  background-color: var(--govuk-blue);
+}
+
+.timeline-bar--consecutive {
+  background-color: var(--govuk-green);
+}
+
+.timeline-bar--lead {
+  background-color: var(--govuk-dark-blue);
+}
+
+/* ============================================
+   Basket panel compact cards
+   ============================================ */
+.basket-card {
+  border: 2px solid var(--govuk-grey-2);
+  padding: 12px;
+  margin-bottom: 8px;
+  transition: border-color 0.15s;
+}
+
+.basket-card:hover {
+  border-color: var(--govuk-grey-1);
+}
+
+.basket-card--editing {
+  border-color: var(--govuk-blue);
+  border-width: 3px;
+  padding: 11px;
+}
